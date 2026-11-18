@@ -184,6 +184,37 @@ const T = {
   resenaSi: { es: 'Dejar reseña', en: 'Leave a review', pt: 'Avaliar' },
   resenaNo: { es: 'Ahora no', en: 'Not now', pt: 'Agora não' },
 
+  // --- Popup: "¿Algo se ve mal?" ofrece el arreglo antes que el correo (1.2.1)
+  // No se promete que Basico lo arregle: se dice que es lo que menos puede
+  // romper, que es lo que se sabe.
+  arregloBasico: {
+    es: 'Prueba el modo Básico en este sitio: aplica solo las reglas hechas para él, que es lo que menos puede romper algo.',
+    en: 'Try Basic mode on this site: it applies only the rules written for it, which is the least likely to break anything.',
+    pt: 'Experimente o modo Básico neste site: ele aplica só as regras feitas para ele, que é o que menos pode quebrar algo.',
+  },
+  arregloBasicoBtn: { es: 'Poner en Básico y recargar', en: 'Switch to Basic and reload', pt: 'Colocar em Básico e recarregar' },
+  arregloApagado: {
+    es: 'Este sitio ya está en Básico. Si sigue mal, apaga Filtros MX solo aquí: en los demás sitios sigue trabajando.',
+    en: 'This site is already in Basic. If it still looks wrong, turn Filtros MX off just here — it keeps working everywhere else.',
+    pt: 'Este site já está em Básico. Se continuar errado, desligue o Filtros MX só aqui: nos outros sites ele continua trabalhando.',
+  },
+  arregloApagadoBtn: { es: 'Apagar en este sitio y recargar', en: 'Turn off on this site and reload', pt: 'Desligar neste site e recarregar' },
+  arregloYaApagado: {
+    es: 'Filtros MX ya no filtra nada en este sitio. Si sigue mal, cuéntanos qué pasa.',
+    en: 'Filtros MX is no longer filtering anything on this site. If it still looks wrong, tell us what happens.',
+    pt: 'O Filtros MX já não filtra nada neste site. Se continuar errado, conte para nós o que acontece.',
+  },
+  arregloCorreo: { es: '¿No se arregló? Escríbenos', en: 'Still broken? Write to us', pt: 'Não resolveu? Escreva para nós' },
+
+  // --- Donativos (1.2.1): abiertos en el sitio desde el 4-nov-2026. Principio
+  // 4: pagan infraestructura, nunca sueldos, y no compran influencia.
+  bApoyar: { es: 'Apoyar el proyecto', en: 'Support the project', pt: 'Apoiar o projeto' },
+  oApoyar: {
+    es: 'Filtros MX es gratis y lo seguirá siendo. Los donativos pagan el dominio y la infraestructura, nunca sueldos, y no cambian qué se bloquea.',
+    en: 'Filtros MX is free and will stay free. Donations pay for the domain and infrastructure, never salaries, and do not change what gets blocked.',
+    pt: 'O Filtros MX é grátis e vai continuar sendo. As doações pagam o domínio e a infraestrutura, nunca salários, e não mudam o que é bloqueado.',
+  },
+
   insigniaColados: {
     es: 'Filtros MX: se colaron anuncios en esta página. Haz clic para quitarlos.',
     en: 'Filtros MX: some ads slipped through on this page. Click to remove them.',

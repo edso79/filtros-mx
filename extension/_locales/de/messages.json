@@ -187,6 +187,30 @@
   "resenaNo": {
     "message": "Jetzt nicht"
   },
+  "arregloBasico": {
+    "message": "Probiere den Basis-Modus auf dieser Seite: Er wendet nur die Regeln an, die für sie geschrieben wurden – das macht am seltensten etwas kaputt."
+  },
+  "arregloBasicoBtn": {
+    "message": "Auf Basis stellen und neu laden"
+  },
+  "arregloApagado": {
+    "message": "Diese Seite steht bereits auf Basis. Wenn es weiter falsch aussieht, schalte Filtros MX nur hier aus – überall sonst arbeitet es weiter."
+  },
+  "arregloApagadoBtn": {
+    "message": "Auf dieser Seite ausschalten und neu laden"
+  },
+  "arregloYaApagado": {
+    "message": "Filtros MX filtert auf dieser Seite nichts mehr. Wenn es weiter falsch aussieht, schreib uns, was passiert."
+  },
+  "arregloCorreo": {
+    "message": "Immer noch kaputt? Schreib uns"
+  },
+  "bApoyar": {
+    "message": "Das Projekt unterstützen"
+  },
+  "oApoyar": {
+    "message": "Filtros MX ist kostenlos und bleibt es. Spenden bezahlen die Domain und die Infrastruktur, niemals Gehälter, und ändern nicht, was blockiert wird."
+  },
   "insigniaColados": {
     "message": "Filtros MX: Auf dieser Seite ist Werbung durchgerutscht. Klicke, um sie zu entfernen."
   },

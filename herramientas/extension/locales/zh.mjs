@@ -130,4 +130,13 @@ export default {
   oComo3: '上表还列出了<strong>无法应用的内容</strong>。只展示成功部分的拦截器，会让你以为自己受到的保护比实际更多。',
   oCredito: '基础列表和 EasyList 的区域列表（葡萄牙语、德语、意大利语、荷兰语、波兰语和中文）由 The EasyList authors 提供，采用 GPLv3 和 CC BY-SA 3.0；Liste FR 采用 CC BY-SA 3.0；RU AdList 和 EasyList Cookie List 采用 CC BY 3.0。YouTube 的规则和引擎来自 uBlock Origin（Raymond Hill 及贡献者），采用 GPLv3。',
   oVerBienvenida: '再次查看欢迎页面',
+  // 1.2.1
+  arregloBasico: "在此网站试试“基础”模式：它只应用专为该网站编写的规则，最不容易出问题。",
+  arregloBasicoBtn: "切换到基础模式并重新加载",
+  arregloApagado: "此网站已处于“基础”模式。如果仍然不正常，可以只在这里关闭 Filtros MX，其他网站照常工作。",
+  arregloApagadoBtn: "在此网站关闭并重新加载",
+  arregloYaApagado: "Filtros MX 已不再过滤此网站的任何内容。如果仍然不正常，请告诉我们发生了什么。",
+  arregloCorreo: "还是有问题？写信给我们",
+  bApoyar: "支持本项目",
+  oApoyar: "Filtros MX 免费，并将一直免费。捐款用于支付域名和基础设施，绝不用于工资，也不会改变屏蔽的内容。",
 };

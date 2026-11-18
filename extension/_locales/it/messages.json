@@ -187,6 +187,30 @@
   "resenaNo": {
     "message": "Non ora"
   },
+  "arregloBasico": {
+    "message": "Prova la modalità Base su questo sito: applica solo le regole scritte per lui, ed è ciò che rischia meno di rompere qualcosa."
+  },
+  "arregloBasicoBtn": {
+    "message": "Passa a Base e ricarica"
+  },
+  "arregloApagado": {
+    "message": "Questo sito è già in Base. Se il problema continua, spegni Filtros MX solo qui: sugli altri siti continua a funzionare."
+  },
+  "arregloApagadoBtn": {
+    "message": "Spegni su questo sito e ricarica"
+  },
+  "arregloYaApagado": {
+    "message": "Filtros MX non filtra più nulla su questo sito. Se il problema continua, raccontaci cosa succede."
+  },
+  "arregloCorreo": {
+    "message": "Ancora rotto? Scrivici"
+  },
+  "bApoyar": {
+    "message": "Sostieni il progetto"
+  },
+  "oApoyar": {
+    "message": "Filtros MX è gratuito e lo resterà. Le donazioni pagano il dominio e l’infrastruttura, mai stipendi, e non cambiano ciò che viene bloccato."
+  },
   "insigniaColados": {
     "message": "Filtros MX: in questa pagina è sfuggita della pubblicità. Fai clic per toglierla."
   },

@@ -706,6 +706,16 @@ async function migrarA100() {
   await chrome.storage.local.set({ reforzados: [] });
 }
 
+// Encuesta de salida (13-nov-2026, decidido por Edgar). La tienda dice cuanta
+// gente desinstala y nunca por que. Chrome abre esta pagina DESPUES de quitar
+// la extension, y la persona decide si contesta. La URL va SIN parametros a
+// proposito: ni version, ni sitio, ni identificador — el idioma lo saca la
+// pagina de la cabecera que el navegador manda a cualquier web. Codigo del
+// otro lado: sitio/adios/worker.js. No es una peticion de la extension: es una
+// pestana que abre Chrome, como un enlace.
+const URL_DESINSTALAR = 'https://adios.filtrosmx.com/';
+chrome.runtime.setUninstallURL(URL_DESINSTALAR).catch(() => {});
+
 chrome.runtime.onInstalled.addListener(async (det) => {
   if (det.reason === 'update' && esAnterior(det.previousVersion, '1.0.0')) {
     await migrarA100();

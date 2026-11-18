@@ -187,6 +187,30 @@
   "resenaNo": {
     "message": "以后再说"
   },
+  "arregloBasico": {
+    "message": "在此网站试试“基础”模式：它只应用专为该网站编写的规则，最不容易出问题。"
+  },
+  "arregloBasicoBtn": {
+    "message": "切换到基础模式并重新加载"
+  },
+  "arregloApagado": {
+    "message": "此网站已处于“基础”模式。如果仍然不正常，可以只在这里关闭 Filtros MX，其他网站照常工作。"
+  },
+  "arregloApagadoBtn": {
+    "message": "在此网站关闭并重新加载"
+  },
+  "arregloYaApagado": {
+    "message": "Filtros MX 已不再过滤此网站的任何内容。如果仍然不正常，请告诉我们发生了什么。"
+  },
+  "arregloCorreo": {
+    "message": "还是有问题？写信给我们"
+  },
+  "bApoyar": {
+    "message": "支持本项目"
+  },
+  "oApoyar": {
+    "message": "Filtros MX 免费，并将一直免费。捐款用于支付域名和基础设施，绝不用于工资，也不会改变屏蔽的内容。"
+  },
   "insigniaColados": {
     "message": "Filtros MX：此页面有广告漏网。点击即可移除。"
   },

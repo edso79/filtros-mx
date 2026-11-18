@@ -91,6 +91,8 @@ El CSS cosmético se inyecta desde `webNavigation.onCommitted` y no desde el con
 
 ## Medir un sitio real con el bloqueo puesto (13-ago-2026)
 
+> *Herramienta interna del proyecto: `medir-sitio.mjs` no se incluye en el repositorio público (13-nov-2026). Lo que sigue describe cómo se mide, no algo que se pueda correr desde ahí.*
+
 `herramientas/extension/medir-sitio.mjs` carga la extensión de verdad, navega a un sitio, lo recorre para disparar la carga diferida y hace dos cosas: **le pregunta al detector embarcado** qué quedó visible encima, y **audita reglas candidatas** — cuánta área y altura visible aportarían de verdad. Cuenta también las peticiones frenadas, que es la prueba de que el bloqueo estaba puesto.
 
 ```bash

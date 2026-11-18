@@ -49,7 +49,7 @@ Necesita Chrome for Testing (`npx @puppeteer/browsers install chrome@stable`).
 
 Esta lista **está vacía hoy**. No oculta nada, y no tiene sentido que la agregues.
 
-Los sitios mexicanos que cubría quedaron cubiertos por **EasyList Spanish**, que la mayoría de los bloqueadores activa sola según el idioma del navegador. Desde julio de 2026 el proyecto ha enviado **12 reportes** allá: 9 aceptados, 2 resueltos con otro arreglo que medimos contra la página real, y 1 a medias. Detalle: [`AGUAS-ARRIBA.md`](AGUAS-ARRIBA.md).
+Los sitios mexicanos que cubría quedaron cubiertos por **EasyList Spanish**, que la mayoría de los bloqueadores activa sola según el idioma del navegador. Desde julio de 2026 el proyecto ha enviado **12 reportes** allá: 9 aceptados, 2 resueltos con otro arreglo que medimos contra la página real, y 1 a medias. Cada reporte es una incidencia pública en [EasyList Spanish](https://github.com/easylist/easylistspanish/issues?q=is%3Aissue+author%3Aedso79), y la tabla con el desenlace de cada uno está en [filtrosmx.com](https://filtrosmx.com/#evidencia).
 
 **Eso es el éxito del proyecto, no su fracaso.** El objetivo nunca fue tener una lista grande; era que estos sitios dejaran de mostrar publicidad a quien usa un bloqueador. Se logró en el lugar donde le sirve a todo el mundo y donde **lo mantiene más gente que nosotros**.
 
@@ -122,7 +122,7 @@ Ver [CONTRIBUIR.md](CONTRIBUIR.md). La regla corta: **ninguna regla entra sin ha
 
 ## Aguas arriba primero
 
-Si el hueco no es mexicano —y medimos que no lo es—, la regla rinde más en EasyList Spanish, donde le sirve a todos y **la mantiene alguien más**. Los reportes preparados y el procedimiento están en [AGUAS-ARRIBA.md](AGUAS-ARRIBA.md).
+Si el hueco no es mexicano —y medimos que no lo es—, la regla rinde más en EasyList Spanish, donde le sirve a todos y **la mantiene alguien más**. Cómo proponer una regla está en [CONTRIBUIR.md](CONTRIBUIR.md).
 
 Cuando una regla se acepte allá, **se retira de aquí**: dos copias de la misma regla es trabajo duplicado, y una de las dos se queda vieja.
 

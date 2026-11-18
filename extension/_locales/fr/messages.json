@@ -187,6 +187,30 @@
   "resenaNo": {
     "message": "Pas maintenant"
   },
+  "arregloBasico": {
+    "message": "Essayez le mode Basique sur ce site : il n’applique que les règles écrites pour lui, ce qui risque le moins de casser quelque chose."
+  },
+  "arregloBasicoBtn": {
+    "message": "Passer en Basique et recharger"
+  },
+  "arregloApagado": {
+    "message": "Ce site est déjà en Basique. Si le problème persiste, désactivez Filtros MX uniquement ici : il continue de fonctionner partout ailleurs."
+  },
+  "arregloApagadoBtn": {
+    "message": "Désactiver sur ce site et recharger"
+  },
+  "arregloYaApagado": {
+    "message": "Filtros MX ne filtre plus rien sur ce site. Si le problème persiste, dites-nous ce qui se passe."
+  },
+  "arregloCorreo": {
+    "message": "Toujours cassé ? Écrivez-nous"
+  },
+  "bApoyar": {
+    "message": "Soutenir le projet"
+  },
+  "oApoyar": {
+    "message": "Filtros MX est gratuit et le restera. Les dons paient le domaine et l’infrastructure, jamais de salaires, et ne changent pas ce qui est bloqué."
+  },
   "insigniaColados": {
     "message": "Filtros MX : des pubs sont passées sur cette page. Cliquez pour les retirer."
   },

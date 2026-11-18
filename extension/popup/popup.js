@@ -360,10 +360,48 @@ $('opciones').addEventListener('click', () => chrome.runtime.openOptionsPage());
 // Lo envia ella, viendo lo que dice: mismo trato que el reporte a EasyList.
 // Sin esta salida, el usuario con un sitio roto no tiene a quien decirselo y
 // lo que hace es desinstalar.
-$('problema').addEventListener('click', () => {
+//
+// 1.2.1: antes del correo va EL ARREGLO. Las estadisticas del 4 al 10-nov-2026
+// dan un 25% de los usuarios diarios con la extension inhabilitada entera; la
+// hipotesis es que un sitio se les rompio y apagaron todo, como hizo Edgar con
+// el SAT. La salida ya existia —Basico, y si no Apagado solo en ese sitio—
+// pero habia que saber que estaba ahi. Ahora el boton la ofrece hecha: baja un
+// escalon el modo de ESTE sitio y recarga. El correo queda debajo.
+function escribirCorreo() {
   const asunto = t('problemaAsunto', estado.host || '—');
   chrome.tabs.create({ url: `mailto:${CONTACTO}?subject=${encodeURIComponent(asunto)}` });
+}
+
+// A que modo se baja desde cada uno. En Apagado ya no hay escalon: solo correo.
+const ARREGLO = {
+  completo: { modo: 'basico', texto: 'arregloBasico', boton: 'arregloBasicoBtn' },
+  basico: { modo: 'apagado', texto: 'arregloApagado', boton: 'arregloApagadoBtn' },
+};
+
+$('problema').addEventListener('click', () => {
+  // Sin sitio o en uno excluido no hay modo que cambiar: directo al correo.
+  if (!estado.host || estado.excluido) return escribirCorreo();
+  const paso = ARREGLO[estado.modo];
+  $('arregloTexto').textContent = t(paso ? paso.texto : 'arregloYaApagado');
+  $('arregloBoton').hidden = !paso;
+  if (paso) $('arregloBoton').textContent = t(paso.boton);
+  $('arreglo').hidden = false;
+  $('arreglo').scrollIntoView({ block: 'nearest' });
 });
+
+$('arregloBoton').addEventListener('click', async () => {
+  const paso = ARREGLO[estado.modo];
+  if (!paso) return;
+  $('arregloBoton').disabled = true;
+  await chrome.runtime.sendMessage({
+    tipo: 'fijarModo', host: estado.host, modo: paso.modo, tabId: estado.tabId,
+  });
+  // Aqui si se recarga sin preguntar: es lo que el boton dice que hace.
+  try { await chrome.tabs.reload(estado.tabId); } catch {}
+  window.close();
+});
+
+$('arregloCorreo').addEventListener('click', escribirCorreo);
 
 $('reportar').addEventListener('click', () => {
   const titulo = `${pagina.host}: uncovered ad containers`;

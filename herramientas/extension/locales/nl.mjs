@@ -130,4 +130,13 @@ export default {
   oComo3: 'De tabel hierboven toont ook <strong>wat niet kon worden toegepast</strong>. Een blocker die alleen laat zien wat lukte, laat je geloven dat je beter beschermd bent dan je bent.',
   oCredito: 'De basislijsten en de regionale EasyList-lijsten (Portugees, Duits, Italiaans, Nederlands, Pools en Chinees) zijn van The EasyList authors, onder GPLv3 en CC BY-SA 3.0; Liste FR onder CC BY-SA 3.0; RU AdList en EasyList Cookie List onder CC BY 3.0. De YouTube-regels en -engine zijn van uBlock Origin (Raymond Hill en bijdragers), onder GPLv3.',
   oVerBienvenida: 'De welkomstpagina opnieuw bekijken',
+  // 1.2.1
+  arregloBasico: "Probeer de Basis-modus op deze site: die past alleen de regels toe die voor deze site zijn geschreven, en dat maakt het minst snel iets stuk.",
+  arregloBasicoBtn: "Op Basis zetten en herladen",
+  arregloApagado: "Deze site staat al op Basis. Ziet het er nog steeds verkeerd uit, zet Filtros MX dan alleen hier uit: overal elders blijft het werken.",
+  arregloApagadoBtn: "Op deze site uitzetten en herladen",
+  arregloYaApagado: "Filtros MX filtert niets meer op deze site. Ziet het er nog steeds verkeerd uit, vertel ons dan wat er gebeurt.",
+  arregloCorreo: "Nog steeds kapot? Schrijf ons",
+  bApoyar: "Het project steunen",
+  oApoyar: "Filtros MX is gratis en blijft gratis. Donaties betalen het domein en de infrastructuur, nooit salarissen, en veranderen niet wat er wordt geblokkeerd.",
 };

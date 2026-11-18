@@ -391,6 +391,17 @@ li span.nota.fragil { color: var(--ambar); }
 
 .primario:hover { filter: brightness(1.08); }
 
+/* --- "¿Algo se ve mal?": el arreglo antes que el correo (1.2.1) --- */
+.arreglo {
+  margin-top: 13px;
+  padding: 10px 11px 9px;
+  border: 1px solid var(--linea);
+  border-radius: 9px;
+  background: var(--panel);
+}
+.arreglo p { margin: 0; font-size: 12px; line-height: 1.45; }
+.arreglo .enlace { margin-top: 7px; padding-left: 0; }
+
 footer {
   display: flex;
   justify-content: space-between;

@@ -130,4 +130,13 @@ export default {
   oComo3: 'La tabella sopra mostra anche <strong>ciò che non si è potuto applicare</strong>. Un blocco pubblicità che mostra solo ciò che è entrato ti fa credere di essere più protetto di quanto sei.',
   oCredito: 'Le liste di base e le liste regionali di EasyList (portoghese, tedesco, italiano, olandese, polacco e cinese) sono di The EasyList authors, sotto GPLv3 e CC BY-SA 3.0; Liste FR, sotto CC BY-SA 3.0; RU AdList ed EasyList Cookie List, sotto CC BY 3.0. Le regole e il motore per YouTube sono di uBlock Origin (Raymond Hill e collaboratori), sotto GPLv3.',
   oVerBienvenida: 'Rivedi la pagina di benvenuto',
+  // 1.2.1
+  arregloBasico: "Prova la modalità Base su questo sito: applica solo le regole scritte per lui, ed è ciò che rischia meno di rompere qualcosa.",
+  arregloBasicoBtn: "Passa a Base e ricarica",
+  arregloApagado: "Questo sito è già in Base. Se il problema continua, spegni Filtros MX solo qui: sugli altri siti continua a funzionare.",
+  arregloApagadoBtn: "Spegni su questo sito e ricarica",
+  arregloYaApagado: "Filtros MX non filtra più nulla su questo sito. Se il problema continua, raccontaci cosa succede.",
+  arregloCorreo: "Ancora rotto? Scrivici",
+  bApoyar: "Sostieni il progetto",
+  oApoyar: "Filtros MX è gratuito e lo resterà. Le donazioni pagano il dominio e l’infrastruttura, mai stipendi, e non cambiano ciò che viene bloccato.",
 };
