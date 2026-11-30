@@ -221,3 +221,10 @@ fs.writeFileSync(path.join(SITIO, 'favicon.ico'), ico([16, 32, 48]));
 fs.writeFileSync(path.join(SITIO, 'icono-192.png'), png(192, 192, dibujar(192, VERDE)));
 fs.writeFileSync(path.join(SITIO, 'apple-touch-icon.png'), opaco(180));
 console.log('Iconos del sitio en sitio/: favicon.ico, icono-192.png, apple-touch-icon.png');
+
+// --- Logotipo de la tienda de Edge (27-nov-2026) -----------------------------
+// Microsoft Partner Center pide un logotipo de 300x300 aparte del icono del
+// paquete (que sigue siendo el de 128). Mismo dibujo: no es otra identidad.
+// No va dentro del ZIP: se sube en la ficha.
+fs.writeFileSync(path.join(HERE, '..', '..', 'extension', 'tienda-capturas', 'logo-edge-300.png'), png(300, 300, dibujar(300, VERDE)));
+console.log('Logotipo de Edge en extension/tienda-capturas/logo-edge-300.png');

@@ -21,7 +21,15 @@
 const $ = (id) => document.getElementById(id);
 
 const REPO = 'https://github.com/easylist/easylistspanish/issues/new';
-const RESENAS = 'https://chromewebstore.google.com/detail/ocpbbfpkealhfipeffcmajokbdoledgj/reviews';
+// La rese~na va a la tienda de la que vino ESTA instalacion, que se sabe por el
+// id: cada tienda le da el suyo. Un id que no esta aqui (Edge antes de que su
+// tienda la apruebe, o una carga a mano) no pide rese~na: mandar a alguien a
+// calificar en una tienda que no uso es pedirle un favor que no puede hacer.
+const RESENAS = {
+  ocpbbfpkealhfipeffcmajokbdoledgj: 'https://chromewebstore.google.com/detail/ocpbbfpkealhfipeffcmajokbdoledgj/reviews',
+  // Edge: CRX ID que asigno Partner Center el 27-nov-2026 (Store ID 0RDCKDKW050C).
+  chnfkelfgeajjenjgicmkkfaajildggc: 'https://microsoftedge.microsoft.com/addons/detail/chnfkelfgeajjenjgicmkkfaajildggc',
+}[chrome.runtime.id] || null;
 const CONTACTO = 'contacto@filtrosmx.com';
 // La rese~na se pide UNA vez y solo a quien ya vio la extension trabajar: pedirla
 // en la instalacion es pedir opinion sobre algo que aun no se uso.
@@ -227,7 +235,7 @@ async function pintarTotal() {
     $('total').innerHTML = t('totalDesde', numero(n));
     $('total').hidden = false;
   }
-  $('resena').hidden = !(n >= UMBRAL_RESENA && !resena);
+  $('resena').hidden = !(RESENAS && n >= UMBRAL_RESENA && !resena);
 }
 
 // El texto del reporte sigue el mismo formato que los 5 que EasyList Spanish

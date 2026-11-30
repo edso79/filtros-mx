@@ -29,6 +29,8 @@ Verificado el **7 de octubre de 2026** contra los archivos `LICENSE` de los dos 
 
 **No se reescribieron a propósito.** YouTube cambia su reproductor cada pocas semanas para esquivarlos, y quien publica los arreglos es uBlock Origin. Tomar su código tal cual es lo que permite recoger esos arreglos recompilando, en vez de perseguirlos a mano.
 
+**Desde la extensión 1.2.2 (27-nov-2026)** se toman además, también sin modificar y de la misma etiqueta 1.75.0, dos *recursos sustitutos*: `src/web_accessible_resources/googletagservices_gpt.js` y `googlesyndication_adsbygoogle.js`, en `extension/sustitutos/`. Son versiones vacías de las bibliotecas de anuncios de Google que se entregan en lugar de las de verdad, para que un sitio que las espera no se cuelgue. Las cuatro reglas que los usan son las de la lista «uBlock filters». Misma autoría, misma licencia GPLv3 y el encabezado de copyright original va dentro de cada archivo.
+
 ## EasyList Portuguese y EasyList Cookie List (extensión 1.2.0)
 
 Verificado el **23 de octubre de 2026** contra el encabezado de cada lista tal como se sirve.

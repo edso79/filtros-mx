@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "short_name": "__MSG_extShortName__",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
   "permissions": [
@@ -102,5 +102,16 @@
     "32": "iconos/icono-32.png",
     "48": "iconos/icono-48.png",
     "128": "iconos/icono-128.png"
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "sustitutos/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "use_dynamic_url": true
+    }
+  ]
 }

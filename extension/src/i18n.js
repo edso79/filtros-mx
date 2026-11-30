@@ -9,8 +9,13 @@
 // data-i18n-title -> title
 // data-i18n-aria  -> aria-label
 
+// Los textos nombran a Chrome; en Edge (mismo motor, misma tienda de reglas,
+// mismo limite) se dice Edge. Se decide por la marca que declara el navegador.
+const NAVEGADOR = (navigator.userAgentData?.brands || []).some((b) => /Edge/.test(b.brand)) ? 'Edge' : 'Chrome';
+
 function t(clave, ...subs) {
-  return chrome.i18n.getMessage(clave, subs.map(String)) || clave;
+  const s = chrome.i18n.getMessage(clave, subs.map(String)) || clave;
+  return NAVEGADOR === 'Chrome' ? s : s.replace(/\bChrome\b/g, NAVEGADOR);
 }
 
 const IDIOMA = t('idioma');

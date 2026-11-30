@@ -338,6 +338,14 @@ function firma(r) {
   return JSON.stringify([r.priority, r.action.type, r.resto]);
 }
 
+// [urlFilter, archivo en extension/sustitutos/, tipos]. De "uBlock filters".
+const SUSTITUTOS = [
+  ['||securepubads.g.doubleclick.net/tag/js/gpt.js', 'googletagservices_gpt.js', ['script']],
+  ['||googletagservices.com/tag/js/gpt.js', 'googletagservices_gpt.js', ['script', 'xmlhttprequest']],
+  ['||pagead2.googlesyndication.com/tag/js/gpt.js', 'googletagservices_gpt.js', ['script']],
+  ['||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', 'googlesyndication_adsbygoogle.js', ['script', 'xmlhttprequest']],
+];
+
 // Cuantos dominios caben en una regla. El limite real de Chrome es mayor, pero
 // trozos de 1,000 dejan margen y no cuestan nada: 100,000 dominios siguen
 // cabiendo en 100 reglas.
@@ -664,8 +672,27 @@ function compilarGrupo(grupo, tope) {
     _peso: -1, // van delante de todo, incluidas las excepciones @@
   })) : [];
 
+  // SUSTITUTOS (27-nov-2026): en vez de BLOQUEAR las bibliotecas de anuncios de
+  // Google, se entrega una version vacia empaquetada (extension/sustitutos/,
+  // copiada sin modificar de uBlock Origin 1.75.0). Al bloquear, un sitio que
+  // espera a googletag o adsbygoogle puede quedarse colgado: menus que no abren,
+  // videos que no arrancan, reintentos. Al sustituir, el sitio cree que cargo y
+  // sigue. Es lo que hace uBO Lite, medido contra el el 27-nov-2026.
+  //
+  // Las cuatro reglas son las de la lista "uBlock filters" (uAssets) tal como
+  // uBO Lite las compila. Prioridad 2: le gana al bloqueo (1) y PIERDE contra
+  // las excepciones @@ (2, porque allow va antes que redirect a igual
+  // prioridad) y contra las $important (3) y el Apagado (5). Donde una lista dice
+  // "aqui hace falta gpt.js de verdad", se sigue sirviendo el de verdad.
+  const sustitutos = grupo.exclusiones ? SUSTITUTOS.map(([urlFilter, archivo, tipos]) => ({
+    priority: 2,
+    action: { type: 'redirect', redirect: { extensionPath: '/sustitutos/' + archivo } },
+    condition: { urlFilter, resourceTypes: tipos },
+    _peso: -1,
+  })) : [];
+
   const candidatas = [...fusionadas, ...sueltas.map(({ fusionable, dominio, resto, ...r }) => r)];
-  candidatas.unshift(...exclusiones);
+  candidatas.unshift(...exclusiones, ...sustitutos);
 
   // --- Presupuesto ---
   //

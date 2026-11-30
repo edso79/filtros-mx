@@ -45,6 +45,10 @@ const INCLUIR = [
   // 1.0.0: textos en espa~nol e ingles. Sin esta carpeta Chrome ni siquiera
   // carga la extension — el manifest pide __MSG_extName__ y default_locale.
   '_locales',
+  // 1.2.2: versiones vacias de las bibliotecas de anuncios de Google, de uBlock
+  // Origin. Las reglas redirect de red.json apuntan aqui: si la carpeta no
+  // viaja, Chrome rechaza el conjunto de reglas ENTERO y no se bloquea nada.
+  'sustitutos',
 ];
 
 function copiar(origen, destino) {
@@ -77,6 +81,16 @@ const version = manifiesto.version;
 console.log(`   ${manifiesto.name}  v${version}`);
 
 const problemas = [];
+
+// Toda regla redirect debe apuntar a un archivo que exista: un extensionPath
+// roto tumba la carga del conjunto completo, no solo esa regla.
+for (const archivo of fs.readdirSync(path.join(EXT, 'reglas')).filter((a) => /^red(-.+)?.json$/.test(a))) {
+  for (const r of JSON.parse(fs.readFileSync(path.join(EXT, 'reglas', archivo), 'utf8'))) {
+    const p = r.action?.redirect?.extensionPath;
+    if (p && !fs.existsSync(path.join(EXT, p))) problemas.push(`${archivo}: la regla ${r.id} redirige a ${p}, que no existe.`);
+    if (p && !INCLUIR.includes(p.split('/')[1])) problemas.push(`${archivo}: la regla ${r.id} redirige a ${p}, que no viaja en el paquete.`);
+  }
+}
 
 const reglas = path.join(EXT, 'reglas', 'red.json');
 if (!fs.existsSync(reglas)) {
