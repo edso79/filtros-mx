@@ -1,10 +1,10 @@
 // Русский. Fuente: los textos en ingles de generar-locales.mjs (1.2.0).
 // Traduccion hecha con IA: conviene que la revise una persona nativa.
 export default {
-  extName: 'Filtros MX — Блокировщик рекламы, который ловит проскочившую',
+  extName: 'Filtros MX — бесплатный блокировщик рекламы для YouTube и сайтов',
   extShortName: 'Filtros MX',
   idioma: 'ru-RU',
-  extDescription: 'Блокирует рекламу и трекеры. Если что-то проскочит, покажет это, и вы уберёте одним кликом. Бесплатно, открыто, без телеметрии.',
+  extDescription: 'Блокирует рекламу и трекеры, убирает видеорекламу на YouTube. Проскочившую рекламу подсветит — уберёте в один клик. Без телеметрии.',
   modoGrupo: 'Режим на этом сайте',
   modoApagado: 'Выкл.',
   modoBasico: 'Базовый',

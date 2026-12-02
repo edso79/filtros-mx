@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Filtros MX — Adblocker die ook de doorgeglipte advertenties vangt"
+    "message": "Filtros MX — Gratis adblocker, ook voor YouTube"
   },
   "extShortName": {
     "message": "Filtros MX"
@@ -9,7 +9,7 @@
     "message": "nl-NL"
   },
   "extDescription": {
-    "message": "Blokkeert advertenties en trackers. Glipt er een door, dan zie je dat en wis je hem met één klik. Gratis, open, geen telemetrie."
+    "message": "Blokkeert advertenties en trackers, ook op YouTube. Glipt er een door, dan wis je hem met één klik. Gratis en open source."
   },
   "modoGrupo": {
     "message": "Modus op deze site"

@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Filtros MX — Blocco pubblicità che cattura anche quella che sfugge"
+    "message": "Filtros MX — Blocco pubblicità gratis, anche su YouTube"
   },
   "extShortName": {
     "message": "Filtros MX"
@@ -9,7 +9,7 @@
     "message": "it-IT"
   },
   "extDescription": {
-    "message": "Blocca pubblicità e tracker. Se qualcosa sfugge, te lo segnala e lo togli con un clic. Gratis, open source, senza telemetria."
+    "message": "Blocca pubblicità e tracker, anche su YouTube. Se qualcosa sfugge, lo togli con un clic. Gratis e open source."
   },
   "modoGrupo": {
     "message": "Modalità su questo sito"

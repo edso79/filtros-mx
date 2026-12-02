@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Filtros MX — Bloqueador de anúncios que pega os que escapam"
+    "message": "Filtros MX — Bloqueador de anúncios grátis, também no YouTube"
   },
   "extShortName": {
     "message": "Filtros MX"
@@ -9,7 +9,7 @@
     "message": "pt-BR"
   },
   "extDescription": {
-    "message": "Bloqueia anúncios e rastreadores. Se algum escapar, ele mostra e você remove com um clique. Grátis, aberto e sem telemetria."
+    "message": "Bloqueie anúncios no YouTube e nos sites que você visita. Se algum escapar, você remove com um clique. Grátis e de código aberto."
   },
   "modoGrupo": {
     "message": "Modo neste site"

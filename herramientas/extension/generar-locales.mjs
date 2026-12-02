@@ -40,9 +40,9 @@ const T = {
   // El titulo es lo que mas pesa en la busqueda de la tienda: lleva la frase
   // que la gente escribe ("bloqueador de anuncios") y el diferenciador.
   extName: {
-    es: 'Filtros MX — Bloqueador de anuncios que atrapa los que se cuelan',
-    en: 'Filtros MX — Ad blocker that catches the ads that slip through',
-    pt: 'Filtros MX — Bloqueador de anúncios que pega os que escapam',
+    es: 'Filtros MX — Bloqueador de anuncios gratis, también en YouTube',
+    en: 'Filtros MX — Ad Blocker for YouTube & the web, free and open source',
+    pt: 'Filtros MX — Bloqueador de anúncios grátis, também no YouTube',
   },
   extShortName: { es: 'Filtros MX', en: 'Filtros MX', pt: 'Filtros MX' },
   // Codigo BCP 47 del idioma servido: va al atributo lang y a las fechas. No
@@ -50,9 +50,9 @@ const T = {
   // traduccion, y fechar en otro idioma que la interfaz mezcla.
   idioma: { es: 'es-MX', en: 'en-US', pt: 'pt-BR' },
   extDescription: {
-    es: 'Bloquea anuncios y rastreadores. Si alguno se cuela, te lo señala y lo quitas con un clic. Gratis, abierto y sin telemetría.',
-    en: 'Blocks ads and trackers. If one slips through, it points it out and you remove it in one click. Free, open source, no telemetry.',
-    pt: 'Bloqueia anúncios e rastreadores. Se algum escapar, ele mostra e você remove com um clique. Grátis, aberto e sem telemetria.',
+    es: 'Bloquea anuncios y rastreadores, también en YouTube. Si alguno se cuela, lo quitas con un clic. Gratis y de código abierto.',
+    en: 'Block ads and trackers on YouTube and the web. Ad slipped through? The icon turns amber; remove it in one click. Free.',
+    pt: 'Bloqueie anúncios no YouTube e nos sites que você visita. Se algum escapar, você remove com um clique. Grátis e de código aberto.',
   },
 
   // --- Popup: modos ----------------------------------------------------------

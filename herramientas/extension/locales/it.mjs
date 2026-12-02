@@ -1,10 +1,10 @@
 // Italiano. Fuente: los textos en ingles de generar-locales.mjs (1.2.0).
 // Traduccion hecha con IA: conviene que la revise una persona nativa.
 export default {
-  extName: 'Filtros MX — Blocco pubblicità che cattura anche quella che sfugge',
+  extName: 'Filtros MX — Blocco pubblicità gratis, anche su YouTube',
   extShortName: 'Filtros MX',
   idioma: 'it-IT',
-  extDescription: 'Blocca pubblicità e tracker. Se qualcosa sfugge, te lo segnala e lo togli con un clic. Gratis, open source, senza telemetria.',
+  extDescription: 'Blocca pubblicità e tracker, anche su YouTube. Se qualcosa sfugge, lo togli con un clic. Gratis e open source.',
   modoGrupo: 'Modalità su questo sito',
   modoApagado: 'Spento',
   modoBasico: 'Base',

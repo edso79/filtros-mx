@@ -302,7 +302,13 @@ function reglaDeRed(linea, descartes) {
   } else if (tipos.length) {
     condicion.resourceTypes = tipos;
   } else if (tiposExcluidos.length) {
-    condicion.excludedResourceTypes = tiposExcluidos;
+    // "~tipo" en las listas quiere decir "todo lo que carga la pagina salvo
+    // ese tipo": NUNCA la pagina misma, que solo se toca con $document. En DNR,
+    // excludedResourceTypes sin main_frame SI alcanza la pagina principal.
+    // Encontrado el 30-nov-2026: "||dzen.ru^$third-party,~subdocument" de
+    // RU AdList bloqueaba dzen.ru entero al llegar desde otro sitio (Yandex,
+    // un enlace), con la pagina de error de Chrome. uBO Lite no lo hace.
+    condicion.excludedResourceTypes = [...new Set([...tiposExcluidos, 'main_frame'])];
   }
 
   // FUSIONABLE: el patron "||dominio^" a secas equivale exactamente a la

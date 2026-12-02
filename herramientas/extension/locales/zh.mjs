@@ -1,10 +1,10 @@
 // 简体中文. Fuente: los textos en ingles de generar-locales.mjs (1.2.0).
 // Traduccion hecha con IA: conviene que la revise una persona nativa.
 export default {
-  extName: 'Filtros MX — 能拦住漏网广告的广告拦截器',
+  extName: 'Filtros MX — 免费广告拦截器，也能拦截 YouTube 广告',
   extShortName: 'Filtros MX',
   idioma: 'zh-CN',
-  extDescription: '拦截广告和跟踪器。如有广告漏网，它会指出来，一键即可移除。免费、开源、无遥测。',
+  extDescription: '拦截广告和跟踪器，也适用于 YouTube。如有广告漏网，一键即可移除。免费、开源。',
   modoGrupo: '此网站的模式',
   modoApagado: '关闭',
   modoBasico: '基础',

@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Filtros MX — Werbeblocker, der auch durchgerutschte Werbung erwischt"
+    "message": "Filtros MX — Kostenloser Werbeblocker, auch für YouTube"
   },
   "extShortName": {
     "message": "Filtros MX"
@@ -9,7 +9,7 @@
     "message": "de-DE"
   },
   "extDescription": {
-    "message": "Blockiert Werbung und Tracker. Rutscht etwas durch, zeigt es das an und du entfernst es per Klick. Gratis, offen, ohne Telemetrie."
+    "message": "Blockiert Werbung und Tracker, auch auf YouTube. Rutscht etwas durch, entfernst du es per Klick. Kostenlos und Open Source."
   },
   "modoGrupo": {
     "message": "Modus auf dieser Seite"

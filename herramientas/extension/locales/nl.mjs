@@ -1,10 +1,10 @@
 // Nederlands. Fuente: los textos en ingles de generar-locales.mjs (1.2.0).
 // Traduccion hecha con IA: conviene que la revise una persona nativa.
 export default {
-  extName: 'Filtros MX — Adblocker die ook de doorgeglipte advertenties vangt',
+  extName: 'Filtros MX — Gratis adblocker, ook voor YouTube',
   extShortName: 'Filtros MX',
   idioma: 'nl-NL',
-  extDescription: 'Blokkeert advertenties en trackers. Glipt er een door, dan zie je dat en wis je hem met één klik. Gratis, open, geen telemetrie.',
+  extDescription: 'Blokkeert advertenties en trackers, ook op YouTube. Glipt er een door, dan wis je hem met één klik. Gratis en open source.',
   modoGrupo: 'Modus op deze site',
   modoApagado: 'Uit',
   modoBasico: 'Basis',

@@ -1,10 +1,10 @@
 // Deutsch. Fuente: los textos en ingles de generar-locales.mjs (1.2.0).
 // Traduccion hecha con IA: conviene que la revise una persona nativa.
 export default {
-  extName: 'Filtros MX — Werbeblocker, der auch durchgerutschte Werbung erwischt',
+  extName: 'Filtros MX — Kostenloser Werbeblocker, auch für YouTube',
   extShortName: 'Filtros MX',
   idioma: 'de-DE',
-  extDescription: 'Blockiert Werbung und Tracker. Rutscht etwas durch, zeigt es das an und du entfernst es per Klick. Gratis, offen, ohne Telemetrie.',
+  extDescription: 'Blockiert Werbung und Tracker, auch auf YouTube. Rutscht etwas durch, entfernst du es per Klick. Kostenlos und Open Source.',
   modoGrupo: 'Modus auf dieser Seite',
   modoApagado: 'Aus',
   modoBasico: 'Basis',

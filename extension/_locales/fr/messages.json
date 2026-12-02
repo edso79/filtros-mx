@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Filtros MX — Bloqueur de pubs qui attrape celles qui passent"
+    "message": "Filtros MX — Bloqueur de pubs gratuit, aussi sur YouTube"
   },
   "extShortName": {
     "message": "Filtros MX"
@@ -9,7 +9,7 @@
     "message": "fr-FR"
   },
   "extDescription": {
-    "message": "Bloque pubs et traqueurs. Si une pub passe, il vous la signale et vous la retirez en un clic. Gratuit, libre, sans télémétrie."
+    "message": "Bloque pubs et traqueurs, aussi sur YouTube. Si une pub passe, vous la retirez en un clic. Gratuit et open source."
   },
   "modoGrupo": {
     "message": "Mode sur ce site"

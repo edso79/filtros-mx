@@ -1,10 +1,10 @@
 // Français. Fuente: los textos en ingles de generar-locales.mjs (1.2.0).
 // Traduccion hecha con IA: conviene que la revise una persona nativa.
 export default {
-  extName: 'Filtros MX — Bloqueur de pubs qui attrape celles qui passent',
+  extName: 'Filtros MX — Bloqueur de pubs gratuit, aussi sur YouTube',
   extShortName: 'Filtros MX',
   idioma: 'fr-FR',
-  extDescription: 'Bloque pubs et traqueurs. Si une pub passe, il vous la signale et vous la retirez en un clic. Gratuit, libre, sans télémétrie.',
+  extDescription: 'Bloque pubs et traqueurs, aussi sur YouTube. Si une pub passe, vous la retirez en un clic. Gratuit et open source.',
   modoGrupo: 'Mode sur ce site',
   modoApagado: 'Désactivé',
   modoBasico: 'Basique',

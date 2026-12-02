@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Filtros MX — Ad blocker that catches the ads that slip through"
+    "message": "Filtros MX — Ad Blocker for YouTube & the web, free and open source"
   },
   "extShortName": {
     "message": "Filtros MX"
@@ -9,7 +9,7 @@
     "message": "en-US"
   },
   "extDescription": {
-    "message": "Blocks ads and trackers. If one slips through, it points it out and you remove it in one click. Free, open source, no telemetry."
+    "message": "Block ads and trackers on YouTube and the web. Ad slipped through? The icon turns amber; remove it in one click. Free."
   },
   "modoGrupo": {
     "message": "Mode on this site"

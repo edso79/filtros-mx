@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Filtros MX — 能拦住漏网广告的广告拦截器"
+    "message": "Filtros MX — 免费广告拦截器，也能拦截 YouTube 广告"
   },
   "extShortName": {
     "message": "Filtros MX"
@@ -9,7 +9,7 @@
     "message": "zh-CN"
   },
   "extDescription": {
-    "message": "拦截广告和跟踪器。如有广告漏网，它会指出来，一键即可移除。免费、开源、无遥测。"
+    "message": "拦截广告和跟踪器，也适用于 YouTube。如有广告漏网，一键即可移除。免费、开源。"
   },
   "modoGrupo": {
     "message": "此网站的模式"

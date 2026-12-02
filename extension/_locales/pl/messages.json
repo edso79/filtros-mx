@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Filtros MX — Bloker reklam, który łapie te, które się prześlizgną"
+    "message": "Filtros MX — Darmowy bloker reklam, także na YouTube"
   },
   "extShortName": {
     "message": "Filtros MX"
@@ -9,7 +9,7 @@
     "message": "pl-PL"
   },
   "extDescription": {
-    "message": "Blokuje reklamy i trackery. Gdy któraś się prześlizgnie, wskaże ją, a usuniesz ją jednym klikiem. Darmowy, otwarty, bez telemetrii."
+    "message": "Blokuje reklamy i trackery, także na YouTube. Gdy któraś się prześlizgnie, usuniesz ją jednym klikiem. Darmowy i otwarty."
   },
   "modoGrupo": {
     "message": "Tryb na tej stronie"
