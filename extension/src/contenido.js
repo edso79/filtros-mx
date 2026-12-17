@@ -107,10 +107,89 @@
   // Se marca con COBERTURA, no con lo que ocultamos: un contenedor que una
   // regla generica ya cubre no es un hueco reportable aunque esta extension no
   // lo oculte por ajustes del usuario.
+  // --- Filtro por clases e ids presentes (15-dic-2026) ---
+  //
+  // Hasta la 1.2.3 cada pasada evaluaba las ~14,000 reglas genericas contra la
+  // pagina entera, y dos veces: una para la cobertura y otra para lo oculto.
+  // Medido el 15-dic-2026 en cinco portadas: UNA pasada son 150-310 ms de hilo
+  // principal bloqueado, y se repetia tras cada racha de cambios del DOM. Es lo
+  // que la encuesta de salida describio como «todo se vuelve lento».
+  //
+  // El 97% de esas reglas nombra al menos una clase o un id fuera de parentesis
+  // y corchetes, y un selector asi NO PUEDE casar si esa clase o ese id no
+  // existe en la pagina. Se juntan las clases e ids presentes (una pasada
+  // barata) y solo se evalua lo que podria casar. Es la misma idea con la que
+  // uBlock Origin aplica sus genericas. El resultado es identico: solo se salta
+  // lo que es imposible que case.
+  //
+  // Lo de dentro de :not(...) o [atributo] no se exige —:not(.x) casa justo
+  // cuando .x NO esta—, y un selector con escapes o sin clase ni id se evalua
+  // siempre. Ante la duda, se evalua.
+  const requisitos = new Map();
+  function requisitosDe(sel) {
+    if (requisitos.has(sel)) return requisitos.get(sel);
+    let fuera = '', parentesis = 0, corchetes = 0, comilla = '';
+    for (const ch of sel) {
+      // Un ] o un ) dentro de un valor entrecomillado ([href*="]#ad"]) no
+      // cierra nada; sin esto, "#ad" pasaba a ser requisito falso.
+      if (comilla) { if (ch === comilla) comilla = ''; continue; }
+      if ((ch === '"' || ch === "'") && (corchetes || parentesis)) { comilla = ch; continue; }
+      if (ch === '[') { corchetes++; continue; }
+      if (ch === ']') { corchetes = Math.max(0, corchetes - 1); continue; }
+      if (corchetes) continue;
+      if (ch === '(') { parentesis++; continue; }
+      if (ch === ')') { parentesis = Math.max(0, parentesis - 1); continue; }
+      if (!parentesis) fuera += ch;
+    }
+    let r = null;
+    if (!fuera.includes(',') && !sel.includes('\\')) {
+      // Clases con letras fuera de ASCII (.publicidad-año) se toman enteras: con
+      // [\w-] a secas el nombre quedaba cortado en ".publicidad-a", que no existe
+      // en la pagina, y la regla se saltaba sin deber.
+      const t = fuera.match(/[.#](?:[A-Za-z_-]|[^\x00-\x7F])(?:[\w-]|[^\x00-\x7F])*/g);
+      // En minusculas: en modo quirks las clases casan sin distinguir mayusculas,
+      // y aqui conviene filtrar de menos que de mas.
+      if (t) r = t.map((x) => x.toLowerCase());
+    }
+    requisitos.set(sel, r);
+    return r;
+  }
+
+  // Se leen los ATRIBUTOS y no las propiedades: en un <form>, un campo con
+  // name="id" o name="classList" tapa form.id y form.classList (encontrado en
+  // la revision del 15-dic-2026: tumbaba el analisis entero en esa pagina).
+  // Y si algo fallara igual, se devuelve null y no se filtra nada: ante la
+  // duda, se evalua todo, como antes.
+  const leerAtributo = Element.prototype.getAttribute;
+  function nombresPresentes() {
+    try {
+      const s = new Set();
+      for (const e of document.querySelectorAll('[id],[class]')) {
+        const id = leerAtributo.call(e, 'id');
+        if (id) s.add('#' + id.toLowerCase());
+        const cls = leerAtributo.call(e, 'class');
+        if (cls) for (const c of cls.split(/\s+/)) if (c) s.add('.' + c.toLowerCase());
+      }
+      return s;
+    } catch {
+      return null;
+    }
+  }
+
+  function podriaCasar(sel, presentes) {
+    if (!presentes) return true;
+    const r = requisitosDe(sel);
+    if (!r) return true;
+    for (const t of r) if (!presentes.has(t)) return false;
+    return true;
+  }
+
   function marcarCubiertos() {
     cubiertos = new Set();
     ocultos = 0;
-    const juntar = (lista, destino) => {
+    const presentes = nombresPresentes();
+    const juntar = (listaCompleta, destino) => {
+      const lista = listaCompleta.filter((s) => podriaCasar(s, presentes));
       for (let i = 0; i < lista.length; i += 120) {
         const grupo = lista.slice(i, i + 120);
         try {
@@ -475,17 +554,38 @@
     return !!(chrome.runtime && chrome.runtime.id);
   }
 
+  // Freno adicional desde el 15-dic-2026: entre dos analisis pasan al menos
+  // 2 s, nunca se analiza una pesta~na oculta, y el trabajo espera a que el
+  // navegador este libre (requestIdleCallback) en vez de meterse entre un clic
+  // y su respuesta.
+  const ESPACIO_MINIMO = 2000;
+  let ultimo = 0;
+  // Freno y no solo retardo: si ya hay un analisis programado no se reprograma.
+  // Con un retardo puro, una pagina que cambia sin parar (carruseles, marcadores
+  // en vivo) no se analizaba NUNCA, y las reglas extendidas no alcanzaban lo
+  // que iba apareciendo.
   function programar(ms) {
-    clearTimeout(pendiente);
+    if (pendiente) return;
+    const espera = Math.max(ms, ultimo + ESPACIO_MINIMO - Date.now());
     pendiente = setTimeout(() => {
+      pendiente = null;
       if (!extensionViva()) {
         if (observador) observador.disconnect();
         clearTimeout(pendiente);
         return;
       }
-      detectar();
-    }, ms);
+      if (document.hidden) return; // se retoma al volver a la pesta~na
+      // ultimo se fija YA, no cuando corra: si no, una mutacion en la espera
+      // del requestIdleCallback programaba un segundo analisis pegado al primero.
+      ultimo = Date.now();
+      const correr = () => { ultimo = Date.now(); detectar(); };
+      if ('requestIdleCallback' in window) requestIdleCallback(correr, { timeout: 1000 });
+      else correr();
+    }, espera);
   }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && observador) programar(500);
+  });
 
   chrome.runtime.sendMessage({ tipo: 'selectoresDelSitio', host })
     .then((r) => {
@@ -494,6 +594,7 @@
       locales = (r && r.locales) || [];
       cobertura = (r && r.cobertura) || [];
       detectorActivo = !(r && r.detector === false);
+      ultimo = Date.now();
       detectar();
 
       observador = new MutationObserver(() => programar(1200));

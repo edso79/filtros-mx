@@ -207,14 +207,19 @@ function reglaDeRed(linea, descartes) {
     return null;
   }
 
+  // Una regla puede no tener patron y empezar directamente por las opciones:
+  // "$popup,third-party,domain=x.fr" (Liste FR) o "$script,domain=x.ru".
+  // Hasta el 15-dic-2026 se exigia corte > 0, asi que esas lineas no se leian
+  // como opciones: la linea ENTERA acababa de urlFilter literal, que nunca casa.
+  // No rompia nada, pero la regla no hacia lo que la lista pedia.
   let opciones = '';
   const corte = cuerpo.lastIndexOf('$');
-  if (corte > 0) {
+  if (corte >= 0) {
     opciones = cuerpo.slice(corte + 1);
     cuerpo = cuerpo.slice(0, corte);
   }
 
-  if (!cuerpo) {
+  if (!cuerpo && !opciones) {
     descartes.vacia++;
     return null;
   }
@@ -280,7 +285,7 @@ function reglaDeRed(linea, descartes) {
   //   "@@||$domain=auth.wi-fi.ru" (RU AdList): patron vacio, "todo lo que
   //     pida ese sitio". Se expresa sin urlFilter, solo con el iniciador; sin
   //     iniciador casaria con la web entera, y eso se descarta.
-  if (/^(\|\|?|\*|\|\|\*)$/.test(cuerpo)) {
+  if (cuerpo === '' || /^(\|\|?|\*|\|\|\*)$/.test(cuerpo)) {
     if (!condicion.initiatorDomains) { descartes.vacia++; return null; }
     delete condicion.urlFilter;
   } else if (cuerpo.startsWith('||*')) {
